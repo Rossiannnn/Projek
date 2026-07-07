@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyrics Player - Premium Edition</title>
+    <!-- Google Fonts Premium: Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@200;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Musik Player Tersembunyi -->
+    <audio id="audioLagu" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas untuk Efek Partikel Debu Emas Sinematik -->
+    <canvas id="cinematicCanvas"></canvas>
+
+    <!-- Lapisan Efek Cahaya Lembut Latar Belakang -->
+    <div class="luxury-overlay"></div>
+
+    <div class="container">
+        <!-- Tombol Masuk Bergaya Minimalis Eksklusif -->
+        <button id="btnPlay" class="play-btn">ENTER EXPERIENCES</button>
+        
+        <!-- Wadah Utama Teks Lirik -->
+        <div id="boxLirik" class="lirik-box"></div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('audioLagu');
+        const btnPlay = document.getElementById('btnPlay');
+        const boxLirik = document.getElementById('boxLirik');
+        const canvas = document.getElementById('cinematicCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Logika Partikel Debu Emas Melayang (Sangat Halus & Ringan)
+        let particles = [];
+        const maxParticles = 35;
+
+        class GoldDust {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.2 + 0.6;
+                this.speedY = Math.random() * 0.2 + 0.05; 
+                this.speedX = (Math.random() - 0.5) * 0.1;
+                this.opacity = Math.random() * 0.4 + 0.1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`; 
+                ctx.shadowBlur = 6;
+                ctx.shadowColor = '#d4af37';
+                ctx.fill();
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        for (let i = 0; i < maxParticles; i++) {
+            particles.push(new GoldDust());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Kontrol Tombol Play
+        btnPlay.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                btnPlay.classList.add('fade-out');
+                setTimeout(() => { btnPlay.style.display = 'none'; }, 600); 
+            }
+        });
+
+        // Struktur Linimasa Lirik Lagu (Sudah Disesuaikan)
+        const daftarLirik = [
+            { waktu: 0, teks: "You know it's true" },
+            { waktu: 4, teks: "That I <span>miss you</span>" },
+            { waktu: 9, teks: "You know it's true" },
+            { waktu: 14, teks: "So what if I call" },
+            { waktu: 18, teks: "And you pick up the phone?" },
+            { waktu: 23, teks: "And I use this holiday" },
+            { waktu: 26, teks: "To make my way to your ghost" },
+            { waktu: 32, teks: "Or what if you're lonely" },
+            { waktu: 36, teks: "And you know I am too?" },
+            { waktu: 41, teks: "And I get the chance to say" },
+            { waktu: 45, teks: "“Merry Christmas, <span>I miss you</span>”" }, 
+            { waktu: 51, teks: "I miss you." },
+            {转换waktu: 55, teks: "Forever<span>.</span>" }
+        ];
+
+        let teksTerakhir = "";
+
+        audio.addEventListener('timeupdate', () => {
+            const waktuSekarang = audio.currentTime;
+            let lirikAktif = daftarLirik[0];
+            
+            for (let i = 0; i < daftarLirik.length; i++) {
+                if (waktuSekarang >= daftarLirik[i].waktu) {
+                    lirikAktif = daftarLirik[i];
+                }
+            }
+            
+            if (teksTerakhir !== lirikAktif.teks) {
+                teksTerakhir = lirikAktif.teks;
+                
+                // Efek transisi memudar sinematik
+                boxLirik.style.opacity = 0;
+                boxLirik.style.transform = "scale(0.98) translateY(5px)";
+                
+                setTimeout(() => {
+                    boxLirik.innerHTML = lirikAktif.teks;
+                    boxLirik.style.opacity = 1;
+                    boxLirik.style.transform = "scale(1) translateY(0)";
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>

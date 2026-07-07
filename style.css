@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #030305; /* Warna hitam malam murni yang mewah */
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Kabut Cahaya Lembut (Cinematic Backlight Glow) */
+.luxury-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.04) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.container {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 85%;
+    max-width: 750px;
+}
+
+/* Tombol Mulai Bergaya Mode Minimalis & Haute Couture */
+.play-btn {
+    pointer-events: auto;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 45px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    border-radius: 0px; /* Desain kotak simetris kelas atas */
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.play-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 7px;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.play-btn.fade-out {
+    opacity: 0;
+    transform: scale(0.96);
+    pointer-events: none;
+}
+
+/* Desain Teks Lirik Lagu - Editorial Luxury Style */
+.lirik-box {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; /* Ukuran proporsional yang megah di layar */
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 2px;
+    min-height: 60px;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    
+    /* Bayangan teks lembut agar sangat mudah dibaca */
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* Variasi penekanan kata (efek cetak miring emas putih yang sangat elegan) */
+.lirik-box span {
+    font-style: italic;
+    font-weight: 400;
+    color: #f1e4c3; /* Warna emas putih premium lembut */
+    text-shadow: 0 0 15px rgba(241, 228, 195, 0.3);
+}
